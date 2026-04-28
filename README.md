@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GymBuddy X
 
-## Getting Started
+GymBuddy X is a modern, static gym website built with Next.js App Router, featuring animated UI, coach-style diet recommendations, a supplement store, and an admin panel for managing products and plans.
 
-First, run the development server:
+> This website is fully made by **Cursor AI**.
+
+## Features
+
+- High-tech, motion-rich homepage with real gym imagery from Unsplash
+- Contact and membership registration form
+- Diet recommendation page with 50+ realistic plans
+- Supplement store with 50+ realistic products
+- Admin login and panel to add diet plans and store products
+- Global toast notifications using `react-hot-toast`
+- Static export-ready setup with fast page loads
+
+## Tech Stack
+
+- Next.js 16 (App Router, static export)
+- React 19 + TypeScript
+- Tailwind CSS 4
+- Framer Motion
+- shadcn-style reusable UI components
+- TanStack Query
+- Prisma ORM + Neon PostgreSQL config
+- Stripe client/server integration scaffold
+
+## Pages
+
+- `/` - Homepage
+- `/contact` - Registration form
+- `/diet-recommendation` - Goal-based diet plans
+- `/store` - Supplement catalog and Stripe checkout-ready flow
+- `/admin` - Admin login + add product/add diet plan
+
+## Admin Access (Demo)
+
+- Email: `admin@gymbuddyx.com`
+- Password: `admin123`
+
+## Project Setup
+
+1. Install dependencies:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Create `.env` file in project root:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```env
+DATABASE_URL="postgresql://user:password@host/db?sslmode=require"
+STRIPE_SECRET_KEY=""
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=""
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Generate Prisma client:
 
-## Learn More
+```bash
+pnpm prisma generate
+```
 
-To learn more about Next.js, take a look at the following resources:
+4. Start development server:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+pnpm dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+5. Open [http://localhost:3000](http://localhost:3000)
 
-## Deploy on Vercel
+## Build for Production
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+pnpm build
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is configured for static output and can be deployed to static hosting platforms.
+
+## Notes
+
+- Admin-added products and diet plans are stored in browser local storage for static compatibility.
+- Stripe is wired in demo-ready mode; add real keys and a checkout session endpoint for live payments.
